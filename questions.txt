@@ -1,0 +1,24 @@
+De quoi es-tu le plus fier sur ce PI ? Meilleur succès, meilleure réalisation ?
+Quelle a été ta plus grande frustration sur ce PI ? Qu'est-ce qui n'a pas avancé, qu'est-ce qui t'a bloqué ?
+Qu'est-ce qui t'a fait perdre le plus de temps ?
+Quelle difficulté avons-nous particulièrement bien surmontée sur ce PI ?
+Quelle pratique de l'équipe mériterait d'être conservée absolument ?
+Quelle mauvaise habitude de l'équipe aimerais-tu voir disparaître ?
+Quelle nouvelle pratique aimerais-tu expérimenter avec l'équipe ?
+Qu'est-ce qui pourrait améliorer la collaboration entre les membres de l'équipe ?
+Quelle compétence aimerais-tu acquérir ou développer prochainement ?
+Quel point technique t'a posé le plus de difficulté sur ce PI ? Pourquoi ? Est-ce que tu l'as résolu ?
+Quelle connaissance as-tu appris sur ce PI que tu pourrais partager avec le reste de l'équipe ?
+Quelle activité de ton quotidien apporte le moins de valeur ?
+Quel problème récurrent aimerais-tu que nous résolvions définitivement ?
+Qu'est-ce que tu as pensé de nos démos ?
+Qu'est-ce qui te motive le plus actuellement dans l'équipe ?
+Te sens-tu suffisamment libre d'exprimer tes désaccords dans l'équipe ? Est-ce que tu as des points de désaccord actuellement avec la stratégie de l'équipe ?
+Qu'est-ce qui pourrait nous aider à mieux partager nos connaissances ?
+Quelle décision récente ou choix stratégique de l'équipe te semble particulièrement pertinent ?
+Que veulent nos utilisateurs en priorité ?
+Quel sujet important ne prenons-nous pas suffisamment le temps d'aborder ?
+Sur une échelle de 1 à 10, quelle note donnerais-tu au fonctionnement actuel de l'équipe et pourquoi ?
+Quel mot utiliserais-tu pour résumer la période écoulée et pourquoi ?
+Quelle réussite de l'équipe mériterait d'être célébrée davantage ?
+Si tu n'avais aucune contrainte, sur quel sujet (dans le périmètre de l'équipe) souhaiterais-tu travailler en priorité au prochain PI ?
