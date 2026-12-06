@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La rétro de l'Avent</title>
+<style>
+:root { --night:#102e33; --forest:#17483d; --cream:#fff8e9; --gold:#f3cd82; --ink:#233b36; --muted:#60716b; --red:#a63a43; --line:#e4d8c4; }
+* {box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 0%,#285b50 0%,var(--night) 60%);}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.27;background-image:radial-gradient(circle,#fff 1px,transparent 1.8px),radial-gradient(circle,#fff 1.5px,transparent 2.2px);background-size:89px 101px,157px 143px;background-position:11px 13px,52px 63px;}
+button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,.drop:focus-within{outline:3px solid #d29a3d;outline-offset:3px}
+.shell{position:relative;width:min(1120px,calc(100% - 32px));margin:auto;padding:30px 0 42px;}
+.hero{text-align:center;color:var(--cream);padding:0 12px 24px;position:relative;}
+.eyebrow{display:flex;justify-content:center;align-items:center;gap:12px;color:var(--gold);font-size:.76rem;letter-spacing:.23em;font-weight:800;text-transform:uppercase;}
+.eyebrow:before,.eyebrow:after{content:"";height:1px;width:40px;background:var(--gold);opacity:.7}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.4rem,6vw,4.7rem);font-weight:normal;line-height:1.04;margin:13px 0 10px;letter-spacing:-.045em;text-shadow:0 3px 12px #0003;}
+.hero p{margin:0;color:#e3e9dd;font-size:clamp(.95rem,2vw,1.1rem)}
+.garland{display:block;width:min(440px,94%);height:45px;margin:12px auto 0;overflow:visible}
+.panel{background:var(--cream);border:1px solid #e8d4a9;border-radius:22px;box-shadow:0 15px 48px #051b2170;padding:clamp(18px,4vw,36px);max-width:820px;margin:auto;}
+.panel h2,.dialog h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.18;margin:0 0 7px;}
+.hint{color:var(--muted);margin:0 0 20px;font-size:.95rem;}
+.drop{border:2px dashed #b6b9a2;border-radius:14px;padding:24px 12px;text-align:center;background:#f8efdc;transition:background .15s,border-color .15s;}
+.drop.dragging{background:#e2edda;border-color:#427650;}
+.drop-icon{font-size:30px;line-height:1;margin-bottom:9px;display:block;}
+.drop strong{display:block;font-size:1.02rem;}
+.drop p{font-size:.85rem;color:var(--muted);margin:5px 0 13px;overflow-wrap:anywhere;}
+.btn{border:0;border-radius:9px;padding:11px 17px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.4;transition:filter .15s,transform .15s;}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--forest);color:white;box-shadow:0 3px 0 #102e33;}.btn.secondary{background:#fffaf0;border:1px solid #d0c0a3;color:var(--ink);}.btn.gold{background:var(--gold);color:#322619;}.btn.light{background:#ffffff12;border:1px solid #fff5;color:var(--cream);}
+.or{display:flex;align-items:center;gap:13px;color:var(--muted);font-size:.8rem;margin:20px 0;}.or:before,.or:after{content:"";height:1px;flex:1;background:var(--line)}
+label{font-weight:700;display:block;margin-bottom:8px;}textarea{display:block;width:100%;min-height:180px;resize:vertical;border:1px solid #c9c1b0;border-radius:10px;background:#fffdf6;padding:13px 15px;color:var(--ink);line-height:1.55;}
+.form-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;}.count{font-size:.88rem;color:var(--muted);}.count.ready{color:#226344;font-weight:700;}.small-note{font-size:.8rem;color:var(--muted);margin:18px 0 0;}
+.calendar{border:1px solid #e8cb8c80;border-radius:22px;background:#102e33a6;padding:clamp(12px,2.7vw,28px);box-shadow:0 18px 45px #061b2260;position:relative;}
+.calendar-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px;color:var(--cream);}.calendar-top h2{font-family:Georgia,serif;font-size:1.65rem;font-weight:normal;margin:0;}.calendar-top p{font-size:.85rem;margin:3px 0 0;color:#d4dfd5;}.calendar-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}.progress-label{color:var(--gold);font-weight:700;font-size:.88rem;white-space:nowrap;}.progress-track{height:5px;border-radius:99px;background:#ffffff1a;overflow:hidden;margin:0 0 19px;}.progress-bar{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .25s ease;}
+.doors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;}
+.door{position:relative;isolation:isolate;overflow:hidden;border:1px solid #ffe4ae7a;border-radius:12px;min-width:0;min-height:142px;aspect-ratio:1.04;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;color:#fff4d9;padding:12px;background:var(--door-bg,#a63a43);box-shadow:inset 0 0 0 4px #ffffff10,0 4px 0 #071e24a0;transition:transform .18s,filter .18s,box-shadow .18s;}
+.door:before{content:"";position:absolute;inset:7px;border:1px dashed #fff3;pointer-events:none;border-radius:7px;z-index:-1;}
+.door:after{content:"";position:absolute;inset:0;z-index:-2;opacity:.14;background-image:radial-gradient(circle,#fff 1px,transparent 1.7px);background-size:16px 16px;}
+.door:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:inset 0 0 0 4px #ffffff16,0 7px 0 #071e24a0;}.door:active{transform:translateY(1px)}
+.door-number{font:normal clamp(2.1rem,4vw,3.35rem)/1 Georgia,serif;text-shadow:0 2px 3px #0003;}.door-icon{font-size:1.45rem;line-height:1.3;}.door-caption{font-size:.62rem;letter-spacing:.11em;text-transform:uppercase;opacity:.8;}
+.door:nth-child(4n+1){--door-bg:#a53d43}.door:nth-child(4n+2){--door-bg:#2e6a51}.door:nth-child(4n+3){--door-bg:#a16c35}.door:nth-child(4n+4){--door-bg:#315666}.door:nth-child(24){--door-bg:#9f343c;box-shadow:inset 0 0 0 3px #f4cd8170,0 4px 0 #071e24a0;}
+.door.open{background:#fff6e2;color:#253f36;justify-content:flex-start;align-items:stretch;text-align:left;gap:8px;border-color:#e5c27b;box-shadow:inset 0 0 0 3px #e6d0a8,0 3px 0 #071e24a0;animation:reveal .32s ease-out;}.door.open:before,.door.open:after{display:none;}.door.open .door-number{font:700 .8rem/1.3 system-ui,sans-serif;text-shadow:none;color:#916132;}.open-top{display:flex;justify-content:space-between;align-items:center;gap:5px;}.open-check{font-size:.8rem;color:#38724f;}.question-preview{font-size:clamp(.78rem,1.25vw,.94rem);font-weight:650;line-height:1.32;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;max-height:5.28em;}.reread{font-size:.65rem;color:#73664f;margin-top:auto;}
+@keyframes reveal{from{transform:perspective(500px) rotateY(-12deg);opacity:.65}to{transform:none;opacity:1}}
+.footer{text-align:center;color:#e6d7b6;font-size:.8rem;margin:23px 0 0;letter-spacing:.03em;}
+.dialog{width:min(570px,calc(100% - 32px));max-height:calc(100dvh - 40px);overflow:auto;border:1px solid #e2c99a;border-radius:20px;background:var(--cream);color:var(--ink);padding:clamp(22px,5vw,36px);box-shadow:0 24px 80px #0007;}.dialog::backdrop{background:#071d23b5;backdrop-filter:blur(3px);}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;}.dialog-kicker{font-size:.78rem;text-transform:uppercase;font-weight:800;letter-spacing:.14em;color:#946134;}.close-x{border:0;background:#eaddc6;color:var(--ink);border-radius:50%;width:35px;height:35px;font-size:1.2rem;line-height:1;flex-shrink:0;}.full-question{font-family:Georgia,serif;font-size:clamp(1.35rem,4vw,2rem);line-height:1.35;margin:14px 0 20px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px;}.copy-feedback{min-height:1.5em;color:#276245;font-size:.85rem;margin:9px 0 0;}.error-text{color:#79333b;}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+@media(max-width:850px){.doors{grid-template-columns:repeat(4,minmax(0,1fr));}.door{min-height:130px;}.question-preview{font-size:.9rem;}}
+@media(max-width:510px){.shell{width:calc(100% - 20px);padding-top:20px;}.doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}.door{min-height:115px;padding:8px;aspect-ratio:auto;}.door:before{inset:4px;}.door-number{font-size:2.1rem;}.door-icon{font-size:1.15rem;}.door-caption{font-size:.56rem;}.question-preview{font-size:.75rem;}.reread{font-size:.58rem;}.form-bottom .primary{width:100%;}.calendar-top{align-items:flex-start;}.calendar-actions{width:100%;justify-content:space-between;}.calendar-actions .btn{font-size:.8rem;padding:8px 10px;}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="hero">
+  <div class="eyebrow">Une rétrospective de Noël</div>
+  <h1>La rétro de l’Avent</h1>
+  <p>24 portes, 24 questions, une équipe qui grandit ensemble.</p>
+  <svg class="garland" viewBox="0 0 440 45" aria-hidden="true"><path d="M4 3 Q110 60 220 9 Q330 60 436 3" fill="none" stroke="#b4c6a5" stroke-width="1.5"/><g fill="#f3cd82"><circle cx="28" cy="15" r="4"/><circle cx="88" cy="29" r="4"/><circle cx="151" cy="27" r="4"/><circle cx="220" cy="9" r="4"/><circle cx="289" cy="27" r="4"/><circle cx="352" cy="29" r="4"/><circle cx="412" cy="15" r="4"/></g><g fill="#d97066"><circle cx="57" cy="24" r="4"/><circle cx="120" cy="30" r="4"/><circle cx="185" cy="20" r="4"/><circle cx="255" cy="20" r="4"/><circle cx="320" cy="30" r="4"/><circle cx="383" cy="24" r="4"/></g></svg>
+</header>
+<section id="setup" class="panel" aria-labelledby="setup-title">
+  <h2 id="setup-title">Prépare ton calendrier</h2>
+  <p class="hint">Importe ou colle au moins 24 questions. Une question par ligne.</p>
+  <div id="dropzone" class="drop">
+    <span class="drop-icon" aria-hidden="true">📄</span>
+    <strong>Glisse et dépose ton fichier TXT ici</strong>
+    <p id="file-status">Format .txt · une question par ligne</p>
+    <button id="browse" class="btn secondary" type="button">Parcourir les fichiers</button>
+    <input id="file-input" class="visually-hidden" type="file" accept=".txt,text/plain" tabindex="-1" aria-label="Sélectionner un fichier texte">
+  </div>
+  <div class="or">ou colle tes questions</div>
+  <label for="questions">Liste des questions</label>
+  <textarea id="questions" placeholder="De quoi es-tu le plus fier ?&#10;Qu’est-ce qui pourrait améliorer notre collaboration ?&#10;Quelle bonne résolution aimerais-tu prendre avec l’équipe ?&#10;…" spellcheck="true"></textarea>
+  <div class="form-bottom"><span id="count" class="count" aria-live="polite">0 / 24 questions minimum</span><button id="create" class="btn primary" type="button">🎄 Créer le calendrier</button></div>
+  <p class="small-note">Les lignes vides sont ignorées. Au-delà de 24 questions, le calendrier en sélectionne 24 au hasard. Tout reste dans ton navigateur.</p>
+  <button id="resume" class="btn secondary" type="button" hidden style="margin-top:16px">Revenir au calendrier en cours</button>
+</section>
+<section id="calendar" class="calendar" aria-labelledby="calendar-title" hidden>
+  <div class="calendar-top"><div><h2 id="calendar-title" tabindex="-1">À toi de jouer !</h2><p>Choisis une porte, réponds à la question, puis ouvre la discussion avec l'équipe.</p></div><div class="calendar-actions"><span id="progress-label" class="progress-label" aria-live="polite">0 / 24 ouvertes</span><button id="edit" class="btn light" type="button">Modifier les questions</button></div></div>
+  <div id="progress-track" class="progress-track" role="progressbar" aria-label="Portes ouvertes" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><div id="progress-bar" class="progress-bar"></div></div>
+  <div id="doors" class="doors"></div>
+</section>
+<footer class="footer">✦ &nbsp; Joyeuses rétrospectives ! &nbsp; ✦</footer>
+</main>
+<dialog id="question-dialog" class="dialog" aria-labelledby="question-title">
+  <div class="dialog-head"><span id="door-label" class="dialog-kicker">Porte</span><button class="close-x" type="button" data-close="question-dialog" aria-label="Fermer">×</button></div>
+  <h2 id="question-title">À toi de répondre !</h2>
+  <p id="full-question" class="full-question"></p>
+  <p class="hint" style="margin:0">La personne qui a ouvert la porte répond en premier. Toute l'équipe peut ensuite participer.</p>
+  <div class="dialog-actions"><button id="copy" class="btn primary" type="button">📋 Copier la question</button><button class="btn secondary" type="button" data-close="question-dialog">Fermer</button></div>
+  <p id="copy-feedback" class="copy-feedback" role="status"></p>
+</dialog>
+<dialog id="error-dialog" class="dialog" aria-labelledby="error-title">
+  <div class="dialog-head"><span class="dialog-kicker error-text">Impossible de créer le calendrier</span><button class="close-x" type="button" data-close="error-dialog" aria-label="Fermer">×</button></div>
+  <h2 id="error-title">Pas assez de question</h2><p id="error-detail" class="hint"></p>
+  <div class="dialog-actions"><button class="btn primary" type="button" data-close="error-dialog">OK</button></div>
+</dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const icons = ['🎄','⭐','🎁','❄️','🔔','🦌','🕯️','⛄','🍬','🧤','🛷','🎅'];
+let assigned = [], opened = new Set(), activeIndex = null, lastDoor = null, loadToken = 0;
+function parseQuestions(text) { return text.replace(/^\uFEFF/, '').split(/\r\n|\n|\r/).map(line => line.trim()).filter(Boolean); }
+function shuffle(items) { const result = items.slice(); for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result; }
+function updateCount(){const n=parseQuestions($('questions').value).length; $('count').textContent=n+' / 24 questions minimum'+(n>24?' · 24 seront tirées au sort':'');$('count').classList.toggle('ready',n>=24);}
+function showError(title, detail){$('error-title').textContent=title;$('error-detail').textContent=detail;$('error-dialog').showModal();}
+function showCalendar(){ $('setup').hidden=true;$('calendar').hidden=false;$('calendar-title').focus({preventScroll:true}); }
+function showSetup(){ $('calendar').hidden=true;$('setup').hidden=false;$('resume').hidden=assigned.length!==24;$('questions').focus({preventScroll:true}); }
+function createCalendar(){ const questions=parseQuestions($('questions').value); if(questions.length<24){showError('Pas assez de question','Il faut au moins 24 questions. '+questions.length+' question'+(questions.length===1?'':'s')+' détectée'+(questions.length===1?'':'s')+'. Il en manque '+(24-questions.length)+'.');return;} assigned=shuffle(questions).slice(0,24);opened=new Set();activeIndex=null;lastDoor=null;renderDoors();updateProgress();showCalendar(); }
+function renderDoors(){const grid=$('doors');grid.replaceChildren();assigned.forEach((question,i)=>{const door=document.createElement('button');door.type='button';door.className='door';door.dataset.index=i;door.addEventListener('click',()=>reveal(i,door));paintDoor(door,i);grid.append(door);});}
+function makeSpan(className, text){const s=document.createElement('span');s.className=className;s.textContent=text;return s;}
+function paintDoor(door,i){door.replaceChildren();const isOpen=opened.has(i);door.classList.toggle('open',isOpen);door.setAttribute('aria-label',isOpen?'Porte '+(i+1)+' ouverte : '+assigned[i]:'Ouvrir la porte '+(i+1));if(!isOpen){const icon=makeSpan('door-icon',icons[i%icons.length]);icon.setAttribute('aria-hidden','true');door.append(icon,makeSpan('door-number',i+1),makeSpan('door-caption','À ouvrir'));}else{const top=makeSpan('open-top','');top.append(makeSpan('door-number','Porte '+(i+1)),makeSpan('open-check','✓'));door.append(top,makeSpan('question-preview',assigned[i]),makeSpan('reread','Relire la question'));}}
+function updateProgress(){const n=opened.size;$('progress-label').textContent=n===24?'24 / 24 · Bravo !':n+' / 24 ouvertes';$('progress-bar').style.width=(n/24*100)+'%';$('progress-track').setAttribute('aria-valuenow',n);}
+function reveal(i,door){if(!opened.has(i)){opened.add(i);paintDoor(door,i);updateProgress();}activeIndex=i;lastDoor=door;$('door-label').textContent='Porte '+(i+1)+' / 24';$('full-question').textContent=assigned[i];$('copy-feedback').textContent='';$('copy').textContent='📋 Copier la question';$('question-dialog').showModal();}
+async function copyQuestion(){if(activeIndex===null)return;const value=assigned[activeIndex];let success=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(value);success=true;}}catch(e){}if(!success){const temp=document.createElement('textarea');temp.value=value;temp.setAttribute('readonly','');temp.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;';$('question-dialog').append(temp);temp.select();try{success=document.execCommand('copy');}catch(e){}temp.remove();$('copy').focus();}if(success){$('copy').textContent='✓ Question copiée';$('copy-feedback').textContent='Tu peux maintenant la coller où tu veux (Ctrl + V).';}else{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents($('full-question'));selection.removeAllRanges();selection.addRange(range);$('copy-feedback').textContent='Copie automatique indisponible : la question est sélectionnée, utilise Ctrl + C (ou Cmd + C).';}}
+async function loadFile(file){if(!file)return;const token=++loadToken;if(!/\.txt$/i.test(file.name)&&file.type!=='text/plain'){showError('Format de fichier non pris en charge','Choisis un fichier texte (.txt) contenant une question par ligne.');return;}try{const text=await file.text();if(token!==loadToken)return;$('questions').value=text;$('file-status').textContent='Fichier : '+file.name;updateCount();createCalendar();}catch(e){if(token===loadToken)showError('Lecture impossible','Le fichier n’a pas pu être lu. Essaie de le sélectionner à nouveau ou de coller son contenu.');}}
+$('questions').addEventListener('input',()=>{loadToken++;updateCount();});$('create').addEventListener('click',createCalendar);$('browse').addEventListener('click',()=>$('file-input').click());$('file-input').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value='';});
+const drop=$('dropzone');for(const event of ['dragenter','dragover'])drop.addEventListener(event,e=>{e.preventDefault();drop.classList.add('dragging');if(e.dataTransfer)e.dataTransfer.dropEffect='copy';});drop.addEventListener('dragleave',e=>{if(!drop.contains(e.relatedTarget))drop.classList.remove('dragging');});drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('dragging');const files=e.dataTransfer.files;if(files.length>1){showError('Un seul fichier à la fois','Dépose un seul fichier TXT contenant tes questions.');return;}loadFile(files[0]);});
+// Évite qu'un dépôt accidentel de fichier hors de la zone ne quitte la page.
+for(const type of ['dragover','drop'])window.addEventListener(type,e=>{if(e.dataTransfer&&Array.from(e.dataTransfer.types).includes('Files'))e.preventDefault();});
+$('edit').addEventListener('click',showSetup);$('resume').addEventListener('click',showCalendar);$('copy').addEventListener('click',copyQuestion);
+document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.close).close()));
+for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close();}});
+$('question-dialog').addEventListener('close',()=>{activeIndex=null;if(lastDoor)lastDoor.focus({preventScroll:true});});
+updateCount();
+</script>
+</body>
+</html>
